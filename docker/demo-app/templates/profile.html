@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AccessHub — Profile</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <span class="brand">AccessHub Demo</span>
+    <nav class="nav">
+      <a href="/dashboard" data-testid="nav-dashboard">Dashboard</a>
+      <a href="/profile" data-testid="nav-profile">Profile</a>
+      <a href="/logout" data-testid="nav-logout">Logout</a>
+    </nav>
+  </header>
+  <main class="main" data-testid="profile-page">
+    <h1>Profile</h1>
+    <p data-testid="profile-email">Email: {{ user.get('email', 'N/A') }}</p>
+    <p data-testid="profile-username">Username: {{ user.get('preferred_username', 'N/A') }}</p>
+  </main>
+</body>
+</html>

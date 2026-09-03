@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AccessHub — Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <span class="brand" data-testid="app-brand">AccessHub Demo</span>
+    <nav class="nav">
+      <a href="/dashboard" data-testid="nav-dashboard">Dashboard</a>
+      <a href="/profile" data-testid="nav-profile">Profile</a>
+      {% if is_admin %}
+      <a href="/admin" data-testid="nav-admin">Admin</a>
+      {% endif %}
+      <a href="/logout" data-testid="nav-logout">Logout</a>
+    </nav>
+  </header>
+  <main class="main" data-testid="dashboard">
+    <h1>Dashboard</h1>
+    <p data-testid="welcome-message">Welcome, {{ user.get('preferred_username', user.get('email', 'User')) }}!</p>
+    <p data-testid="user-roles">Roles: {{ roles | join(', ') }}</p>
+    {% if is_viewer %}
+    <p data-testid="viewer-notice">You have read-only access.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

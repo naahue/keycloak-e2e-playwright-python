@@ -1,0 +1,46 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0.7
+    command: start-dev --import-realm
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: localhost
+      KC_HOSTNAME_PORT: 8080
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME_STRICT_HTTPS: "false"
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./keycloak/realm-demo.json:/opt/keycloak/data/import/realm-demo.json
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  demo-app:
+    build: ./demo-app
+    ports:
+      - "3000:3000"
+    environment:
+      FLASK_SECRET_KEY: demo-flask-secret-change-in-production
+      OIDC_CLIENT_ID: demo-app
+      OIDC_CLIENT_SECRET: demo-app-secret
+      OIDC_REALM: demo
+      OIDC_INTERNAL_HOST: keycloak
+      OIDC_PUBLIC_HOST: localhost
+      OIDC_AUTHORIZE_URL: http://localhost:8080/realms/demo/protocol/openid-connect/auth
+      OIDC_TOKEN_URL: http://keycloak:8080/realms/demo/protocol/openid-connect/token
+      OIDC_USERINFO_URL: http://keycloak:8080/realms/demo/protocol/openid-connect/userinfo
+      OIDC_JWKS_URL: http://keycloak:8080/realms/demo/protocol/openid-connect/certs
+      OIDC_ISSUER: http://localhost:8080/realms/demo
+      OIDC_POST_LOGOUT_REDIRECT_URI: http://localhost:3000/login
+      OIDC_REDIRECT_URI: http://localhost:3000/callback
+      APP_BASE_URL: http://localhost:3000
+    depends_on:
+      keycloak:
+        condition: service_healthy

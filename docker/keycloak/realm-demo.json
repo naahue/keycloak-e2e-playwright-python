@@ -1,0 +1,67 @@
+{
+  "realm": "demo",
+  "enabled": true,
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "admin", "description": "Full access to admin panel" },
+      { "name": "user", "description": "Standard application user" },
+      { "name": "viewer", "description": "Read-only access" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "demo-app",
+      "name": "AccessHub Demo App",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "demo-app-secret",
+      "redirectUris": ["http://localhost:3000/*"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:3000/login"
+      },
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "protocol": "openid-connect",
+      "fullScopeAllowed": true,
+      "defaultClientScopes": ["web-origins", "acr", "profile", "roles", "email"]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@demo.test",
+      "emailVerified": true,
+      "firstName": "Alex",
+      "lastName": "Admin",
+      "credentials": [{ "type": "password", "value": "Admin123!", "temporary": false }],
+      "realmRoles": ["admin", "user"]
+    },
+    {
+      "username": "user",
+      "enabled": true,
+      "email": "user@demo.test",
+      "emailVerified": true,
+      "firstName": "Uma",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "User123!", "temporary": false }],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "viewer",
+      "enabled": true,
+      "email": "viewer@demo.test",
+      "emailVerified": true,
+      "firstName": "Vic",
+      "lastName": "Viewer",
+      "credentials": [{ "type": "password", "value": "Viewer123!", "temporary": false }],
+      "realmRoles": ["viewer"]
+    }
+  ]
+}
