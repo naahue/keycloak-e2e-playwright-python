@@ -44,6 +44,7 @@ qa-automation-playwright-python/
 │   ├── regression/      # Critical end-to-end flows
 │   └── api/             # OIDC smoke tests
 ├── reports/             # Screenshots, traces, HTML report (gitignored)
+├── scripts/             # dev.sh, run-tests.sh, start-stack.sh
 └── .github/workflows/   # CI pipeline
 ```
 
@@ -87,58 +88,56 @@ qa-automation-playwright-python/
 - Python 3.12+
 - Git
 
-### 1. Start the stack
+### Quick start (recommended)
+
+**View the demo in your browser:**
 
 ```bash
-chmod +x scripts/start-stack.sh scripts/run-tests.sh
+chmod +x scripts/*.sh
+./scripts/dev.sh
+```
+
+Open http://localhost:3000
+
+**Run tests (setup + pytest in one command):**
+
+```bash
+./scripts/run-tests.sh --with-stack
+```
+
+This automatically: creates the venv, runs `pip install`, installs Playwright Chromium, starts Docker, and runs `pytest`.
+
+Tests only (when Docker is already running):
+
+```bash
+./scripts/run-tests.sh
+```
+
+Useful options:
+
+```bash
+./scripts/run-tests.sh -m auth
+./scripts/run-tests.sh --with-stack -m regression
+HEADLESS=false ./scripts/run-tests.sh -m auth
+```
+
+### Manual setup (optional)
+
+<details>
+<summary>Step-by-step commands</summary>
+
+```bash
 ./scripts/start-stack.sh
-```
-
-Or manually:
-
-```bash
-cd docker
-docker compose up -d --build --wait
-```
-
-### 2. Install test dependencies
-
-```bash
 python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -r requirements.txt
 playwright install chromium
-```
-
-### 3. Configure environment (optional)
-
-```bash
-cp config/environments/.env.example config/environments/.env
-```
-
-Defaults work out of the box for local Docker.
-
-### 4. Run tests
-
-```bash
 pytest
 ```
 
-Run by marker:
+</details>
 
-```bash
-pytest -m auth
-pytest -m authorization
-pytest -m regression
-```
-
-Run headed (visible browser):
-
-```bash
-HEADLESS=false pytest
-```
-
-### 5. Stop the stack
+### Stop the stack
 
 ```bash
 cd docker && docker compose down -v
