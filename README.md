@@ -44,7 +44,7 @@ qa-automation-playwright-python/
 │   ├── regression/      # Critical end-to-end flows
 │   └── api/             # OIDC smoke tests
 ├── reports/             # Screenshots, traces, HTML report (gitignored)
-├── scripts/             # dev.sh, run-tests.sh, start-stack.sh
+├── scripts/             # dev.sh, run-tests.sh
 └── .github/workflows/   # CI pipeline
 ```
 
@@ -127,7 +127,7 @@ HEADLESS=false ./scripts/run-tests.sh -m auth
 <summary>Step-by-step commands</summary>
 
 ```bash
-./scripts/start-stack.sh
+cd docker && docker compose up -d --build --wait
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt

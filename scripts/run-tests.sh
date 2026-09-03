@@ -44,7 +44,9 @@ done
 
 if [[ "$START_STACK" == true ]]; then
   echo "Starting Docker stack..."
-  "$ROOT/scripts/start-stack.sh"
+  cd "$ROOT/docker"
+  docker compose up -d --build --wait
+  cd "$ROOT"
   echo
 fi
 

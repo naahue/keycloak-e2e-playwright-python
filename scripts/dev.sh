@@ -4,7 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 echo "Starting demo stack..."
-"$ROOT/scripts/start-stack.sh"
+cd "$ROOT/docker"
+docker compose up -d --build --wait
 
 echo
 echo "Demo ready in your browser:"
@@ -15,5 +16,5 @@ echo "  admin / Admin123!"
 echo "  user  / User123!"
 echo "  viewer / Viewer123!"
 echo
-echo "To run tests: ./scripts/run-tests.sh"
-echo "To stop stack: cd docker && docker compose down -v"
+echo "Run tests:  ./scripts/run-tests.sh"
+echo "Stop stack: cd docker && docker compose down -v"
