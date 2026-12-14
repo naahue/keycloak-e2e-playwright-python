@@ -1,6 +1,6 @@
-# QA Automation — Playwright + Python
+# Keycloak E2E — Playwright + Python
 
-Public end-to-end test automation framework for a fictional OIDC application (**AccessHub Demo**) backed by **Keycloak**. Built to demonstrate professional QA Automation practices: Page Object Model, pytest fixtures, role-based access testing, OIDC smoke checks, and CI/CD with GitHub Actions.
+Public end-to-end tests for a fictional OIDC application (**AccessHub Demo**) backed by **Keycloak**. Covers login, session, roles, forbidden access, and an OIDC API smoke check, with Page Object Model, pytest fixtures, Docker, and GitHub Actions.
 
 > **Note:** This is an independent portfolio project. It does not contain proprietary code, credentials, or configurations from any employer or client.
 
@@ -185,7 +185,7 @@ Upload artifacts on failure (screenshots, traces, report)
 
 ## What this project represents
 
-This portfolio project reflects how I work as a **QA Automation Engineer** with experience in **IAM, Keycloak, and OIDC** — using professional patterns (layered structure, fixtures, CI, evidence) in a clean, public, independent codebase.
+This portfolio project shows how I test a Keycloak (OpenID Connect) login: roles, sessions, and the token endpoint, with Playwright, Python, and Pytest in a public, independent codebase.
 
 ## License
 
