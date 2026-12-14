@@ -31,7 +31,7 @@ This project automates authentication, authorization, session, navigation, and r
 ## Architecture
 
 ```
-qa-automation-playwright-python/
+keycloak-e2e-playwright-python/
 ├── config/              # Environment settings (.env)
 ├── docker/              # Keycloak + demo app (docker compose)
 ├── pages/               # Page Object Model
